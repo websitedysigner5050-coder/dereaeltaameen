@@ -16,6 +16,7 @@
     gtag('js', new Date());
 
     gtag('config', 'G-ZFBLH295F9');
+    gtag('config', 'AW-18629522232');
   </script>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -219,7 +220,7 @@
             <a href="https://wa.me/966545638374?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%A3%D8%B1%D8%BA%D8%A8%20%D9%81%D9%8A%20%D8%A8%D8%AF%D8%A1%20%D8%B7%D9%84%D8%A8%20%D8%B9%D8%B1%D8%B6%20%D8%B3%D8%B9%D8%B1%20%D8%AA%D8%A3%D9%85%D9%8A%D9%86" target="_blank" rel="noopener noreferrer" class="btn btn-secondary" data-action="hero-quote">تواصل عبر واتساب</a>
           </div>
           <p class="hero-note">
-- تخضع جميع الأسعار والتغطيات والمزايا الإضافية لبيانات المركبة، سجل القيادة، وشروط الوثيقة والأنظمة المعتمدة.
+            تخضع جميع الأسعار والتغطيات والمزايا الإضافية لبيانات المركبة، سجل القيادة، وشروط الوثيقة والأنظمة المعتمدة.
           </p>
 
           <div class="hero-visual">
@@ -437,12 +438,28 @@
   </div>
 
   <script>
-    if (localStorage.getItem('cookieConsent')) {
+    const savedConsent = localStorage.getItem('cookieConsent');
+    if (savedConsent) {
       document.getElementById('cookieBanner').style.display = 'none';
+      applyGtagConsent(savedConsent);
     }
+
+    function applyGtagConsent(choice) {
+      if (typeof gtag === 'function') {
+        const granted = choice === 'accepted' ? 'granted' : 'denied';
+        gtag('consent', 'update', {
+          ad_storage: granted,
+          ad_user_data: granted,
+          ad_personalization: granted,
+          analytics_storage: granted
+        });
+      }
+    }
+
     function setCookieConsent(choice) {
       localStorage.setItem('cookieConsent', choice);
       document.getElementById('cookieBanner').style.display = 'none';
+      applyGtagConsent(choice);
     }
 
     document.querySelectorAll('a[href*="wa.me"]').forEach(function (link) {
@@ -464,6 +481,11 @@
       if (typeof gtag === 'function') {
         gtag('event', 'generate_lead', {
           coverage_type: coverageType
+        });
+        gtag('event', 'conversion', {
+          send_to: 'AW-18629522232/cbCtCJyrpsodELjmn7NF',
+          value: 1.0,
+          currency: 'EGP'
         });
       }
 
